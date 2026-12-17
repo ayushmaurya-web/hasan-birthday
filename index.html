@@ -13,8 +13,6 @@
       --bg-card: rgba(18, 27, 54, 0.78);
       --gold: #f5c84c;
       --gold-soft: rgba(245, 200, 76, 0.22);
-      --cyan: #38bdf8;
-      --rose: #fb7185;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --border: rgba(255, 255, 255, 0.12);
@@ -142,7 +140,6 @@
       gap: 8px;
     }
 
-    /* 80%+ Goal Card */
     .goal-box {
       display: flex;
       align-items: center;
@@ -196,7 +193,6 @@
       color: var(--text-muted);
     }
 
-    /* Cake */
     .cake-stage {
       text-align: center;
       padding: 8px 0 4px;
@@ -271,7 +267,6 @@
       border-radius: 999px;
     }
 
-    /* Wishes */
     .wish-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -285,7 +280,6 @@
       margin-bottom: 12px;
     }
 
-    /* Gifts */
     .gifts-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -320,7 +314,6 @@
       display: none;
     }
 
-    /* Video Player */
     .video-frame {
       position: relative;
       width: 100%;
@@ -359,7 +352,7 @@
       </p>
       <div class="btn-row">
         <button class="btn-gold" id="celebrate-btn">🎉 Party & Confetti</button>
-        <button class="btn-ghost" id="sound-btn">🔔 Chime</button>
+        <button class="btn-ghost" id="song-btn">🎵 Play Song</button>
       </div>
     </section>
 
@@ -438,39 +431,45 @@
       <h2 class="section-title">🎶 Birthday Song</h2>
       <div class="video-frame">
         <iframe
-          src="https://www.youtube.com/embed/_3odF1dDNQo"
+          id="yt-player"
+          src="https://www.youtube.com/embed/_3odF1dDNQo?autoplay=1&mute=0&enablejsapi=1"
           title="Sarkar Ka Birthday - Sanjay Yaduvanshi"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="caption">
-        Song: <strong>Sarkar Ka Birthday</strong> — Sanjay Yaduvanshi / Sanjay Sultanpuriya. Mobile par play dabane se aaram se chalega.
+      <p class="caption" id="song-status">
+        Song: <strong>Sarkar Ka Birthday</strong> — Sanjay Yaduvanshi / Sanjay Sultanpuriya. Agar browser autoplay rokta hai to page par tap ya <strong>Play Song</strong> dabayein.
       </p>
     </section>
   </main>
 
   <script>
-    // Soft chime via Web Audio API
-    function playChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.09);
-          osc.stop(ctx.currentTime + idx * 0.09 + 0.36);
-        });
-      } catch (e) {}
+    const ytPlayer = document.getElementById('yt-player');
+    const songStatus = document.getElementById('song-status');
+
+    function triggerYouTubePlay() {
+      if (!ytPlayer || !ytPlayer.contentWindow) return;
+      ytPlayer.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
+        '*'
+      );
+      ytPlayer.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+        '*'
+      );
+      songStatus.innerHTML =
+        'Song: <strong>Sarkar Ka Birthday</strong> — Sanjay Yaduvanshi / Sanjay Sultanpuriya (Play command sent).';
     }
+
+    // Attempt autoplay on load and on first user interaction
+    window.addEventListener('load', () => {
+      launchConfetti(60);
+      setTimeout(triggerYouTubePlay, 400);
+    });
+
+    document.addEventListener('pointerdown', triggerYouTubePlay, { once: true });
+    document.getElementById('song-btn').addEventListener('click', triggerYouTubePlay);
 
     // Confetti engine
     const canvas = document.getElementById('confetti-canvas');
@@ -521,10 +520,8 @@
 
     document.getElementById('celebrate-btn').addEventListener('click', () => {
       launchConfetti(110);
-      playChime();
+      triggerYouTubePlay();
     });
-
-    document.getElementById('sound-btn').addEventListener('click', playChime);
 
     // 80%+ Goal boost
     let targetPercent = 80;
@@ -540,7 +537,6 @@
       ring.style.strokeDashoffset = circumference - (circumference * capped) / 100;
       goalNote.innerHTML = `Boost activated! Hasan ke liye <strong>${targetPercent}%+</strong> ka full confidence aur aashirwad!`;
       launchConfetti(45);
-      playChime();
     });
 
     // Cake candles
@@ -554,7 +550,6 @@
       if (blown) {
         blowBtn.textContent = '🔥 Relight Candles';
         launchConfetti(80);
-        playChime();
       } else {
         blowBtn.textContent = '🕯️ Blow Out Candles';
       }
