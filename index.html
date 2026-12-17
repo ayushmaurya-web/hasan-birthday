@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy Birthday Hasan! 🎉</title>
+  <title>Happy Birthday Hasan! 🎉 | Royal & Premium Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #070b19;
-      --bg-card: rgba(18, 27, 54, 0.78);
-      --gold: #f5c84c;
-      --gold-soft: rgba(245, 200, 76, 0.22);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg-deep: #050814;
+      --bg-navy: #0c142c;
+      --glass: rgba(15, 23, 48, 0.76);
+      --glass-strong: rgba(20, 31, 64, 0.9);
+      --gold: #f6c945;
+      --gold-bright: #fde68a;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --line: rgba(246, 201, 69, 0.22);
+      --line-soft: rgba(255, 255, 255, 0.11);
     }
 
     * {
@@ -23,12 +30,19 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       padding: 0;
       font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 62%);
-      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(246, 201, 69, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-deep) 55%, #03050d 100%);
+      color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -39,62 +53,165 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 20;
+      z-index: 30;
+    }
+
+    /* Floating ambient bokeh & balloons */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: floatUp linear infinite;
+      opacity: 0.55;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(108vh) translateX(0) scale(0.85);
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) scale(1);
+      }
+      100% {
+        transform: translateY(-18vh) translateX(-14px) scale(1.05);
+      }
+    }
+
+    /* Top Audio Bar */
+    .audio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 10, 24, 0.84);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+
+    .audio-bar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .audio-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 18px 14px 72px;
       position: relative;
       z-index: 5;
     }
 
     .card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line-soft);
+      border-radius: 24px;
+      padding: 20px 18px;
       margin-bottom: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-gold {
+      border-color: var(--line);
+      background: linear-gradient(165deg, rgba(25, 38, 78, 0.88), rgba(11, 18, 40, 0.86));
     }
 
     .hero {
       text-align: center;
-      padding-top: 26px;
-      padding-bottom: 24px;
-      border-color: var(--gold-soft);
+      padding: 28px 18px 24px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .badge {
+    .crown-tag {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(245, 200, 76, 0.14);
-      border: 1px solid rgba(245, 200, 76, 0.4);
+      background: rgba(246, 201, 69, 0.14);
+      border: 1px solid rgba(246, 201, 69, 0.45);
       color: var(--gold);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
       margin-bottom: 12px;
     }
 
     h1 {
-      margin: 6px 0 10px;
-      font-size: clamp(2rem, 8vw, 2.7rem);
-      line-height: 1.12;
-      background: linear-gradient(135deg, #fffbeb 0%, var(--gold) 55%, #fb923c 100%);
+      margin: 4px 0 10px;
+      font-size: clamp(2.15rem, 9vw, 2.95rem);
+      font-weight: 900;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold-bright) 45%, var(--gold) 78%, #fb923c 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
+    .hero-sub {
       margin: 0 auto 18px;
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.55;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .btn-row {
@@ -108,11 +225,11 @@
       font-family: inherit;
       border: none;
       cursor: pointer;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
+      border-radius: 15px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     button:active {
@@ -120,178 +237,271 @@
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #fde047, #f59e0b);
-      color: #090d16;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+      color: #070b17;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #7dd3fc 0%, #0284c7 100%);
+      color: #04101d;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.3);
     }
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      color: var(--text);
+      border: 1px solid var(--line-soft);
     }
 
-    .section-title {
-      margin: 0 0 12px;
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 11px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      margin: 0;
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .goal-box {
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    /* 80%+ Board Exam Card */
+    .goal-layout {
       display: flex;
       align-items: center;
       gap: 16px;
     }
 
-    .ring-wrap {
+    .ring-box {
       position: relative;
-      width: 92px;
-      height: 92px;
+      width: 102px;
+      height: 102px;
       flex-shrink: 0;
     }
 
-    .ring-wrap svg {
-      width: 92px;
-      height: 92px;
+    .ring-box svg {
+      width: 102px;
+      height: 102px;
       transform: rotate(-90deg);
     }
 
-    .ring-bg {
+    .ring-track {
       fill: none;
       stroke: rgba(255, 255, 255, 0.12);
-      stroke-width: 8;
+      stroke-width: 9;
     }
 
-    .ring-fg {
+    .ring-fill {
       fill: none;
-      stroke: url(#goldGrad);
-      stroke-width: 8;
+      stroke: url(#royalGrad);
+      stroke-width: 9;
       stroke-linecap: round;
-      stroke-dasharray: 226;
-      stroke-dashoffset: 45;
-      transition: stroke-dashoffset 0.5s ease;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 50.24;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ring-text {
+    .ring-label {
       position: absolute;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
+      font-weight: 900;
+      font-size: 1.12rem;
       color: var(--gold);
     }
 
-    .goal-copy p {
+    .ring-sub {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .goal-info p {
       margin: 0 0 10px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.52;
+      color: var(--muted);
     }
 
-    .cake-stage {
+    .milestone-list {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .milestone {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .milestone strong {
+      display: block;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    /* Multi-Tier Cake */
+    .cake-area {
       text-align: center;
-      padding: 8px 0 4px;
+      padding: 10px 0 4px;
     }
 
-    .candles {
+    .candles-row {
       display: flex;
       justify-content: center;
-      gap: 18px;
-      margin-bottom: -4px;
+      gap: 22px;
+      margin-bottom: -3px;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
 
     .candle {
-      width: 10px;
-      height: 30px;
-      border-radius: 5px 5px 2px 2px;
+      width: 11px;
+      height: 34px;
+      border-radius: 6px 6px 2px 2px;
       background: repeating-linear-gradient(
-        45deg,
-        #38bdf8,
-        #38bdf8 5px,
-        #f8fafc 5px,
-        #f8fafc 10px
+        -45deg,
+        #f6c945,
+        #f6c945 5px,
+        #ffffff 5px,
+        #ffffff 10px
       );
       position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     .flame {
-      width: 12px;
-      height: 18px;
-      background: radial-gradient(circle at 50% 70%, #fffbeb 15%, #facc15 55%, #f97316 100%);
+      width: 13px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 72%, #ffffff 15%, #fde047 52%, #f97316 100%);
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       position: absolute;
-      top: -19px;
+      top: -21px;
       left: -1px;
-      animation: flicker 0.35s infinite alternate;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.85);
+      animation: flameDance 0.32s infinite alternate;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.9);
     }
 
-    .blown .flame {
+    .is-blown .flame {
       display: none;
     }
 
-    @keyframes flicker {
-      from { transform: scale(0.95) rotate(-2deg); }
-      to { transform: scale(1.06) rotate(3deg); }
+    @keyframes flameDance {
+      0% { transform: scale(0.94) rotate(-3deg); }
+      100% { transform: scale(1.08) rotate(3deg); }
     }
 
-    .cake-tier-top {
-      width: 165px;
-      height: 46px;
+    .tier-1 {
+      width: 145px;
+      height: 42px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #f472b6, #db2777);
-      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      border-radius: 14px 14px 5px 5px;
+      border-top: 3px solid #ffe4e6;
     }
 
-    .cake-tier-bottom {
-      width: 215px;
-      height: 58px;
+    .tier-2 {
+      width: 192px;
+      height: 48px;
       margin: 0 auto;
-      background: linear-gradient(180deg, #a855f7, #6d28d9);
-      border-radius: 8px 8px 16px 16px;
-      border-top: 4px solid #fde047;
+      background: linear-gradient(180deg, #c084fc, #7e22ce);
+      border-radius: 7px 7px 6px 6px;
+      border-top: 3px solid #f3e8ff;
     }
 
-    .cake-plate {
-      width: 245px;
+    .tier-3 {
+      width: 236px;
+      height: 54px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #38bdf8, #0369a1);
+      border-radius: 7px 7px 16px 16px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .platter {
+      width: 268px;
       height: 12px;
-      margin: 4px auto 14px;
-      background: rgba(255, 255, 255, 0.25);
+      margin: 4px auto 16px;
       border-radius: 999px;
+      background: linear-gradient(90deg, rgba(246, 201, 69, 0.25), rgba(255, 255, 255, 0.55), rgba(246, 201, 69, 0.25));
     }
 
-    .wish-box {
+    .cake-msg {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      min-height: 20px;
+    }
+
+    /* Wishes */
+    .wish-card {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
+      border: 1px solid rgba(246, 201, 69, 0.2);
+      border-radius: 18px;
       padding: 16px;
-      min-height: 92px;
+      min-height: 104px;
       display: flex;
-      align-items: center;
-      font-size: 0.96rem;
-      line-height: 1.55;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
-    .gifts-grid {
+    .wish-quote {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .wish-meta {
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Gifts */
+    .gift-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .gift-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .gift-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
       padding: 14px 8px;
-      color: var(--text-main);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -299,32 +509,38 @@
       font-size: 0.82rem;
     }
 
-    .gift-btn span.emoji {
-      font-size: 1.6rem;
+    .gift-tile.opened {
+      border-color: var(--gold);
+      background: rgba(246, 201, 69, 0.12);
     }
 
-    .gift-reveal {
+    .gift-ico {
+      font-size: 1.75rem;
+    }
+
+    .gift-box-out {
       margin-top: 12px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(245, 200, 76, 0.12);
-      border: 1px solid rgba(245, 200, 76, 0.35);
-      font-size: 0.92rem;
-      line-height: 1.5;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(246, 201, 69, 0.13);
+      border: 1px solid rgba(246, 201, 69, 0.4);
+      font-size: 0.9rem;
+      line-height: 1.55;
       display: none;
     }
 
-    .video-frame {
+    /* YouTube Video */
+    .yt-wrap {
       position: relative;
       width: 100%;
       padding-top: 56.25%;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       background: #000;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
     }
 
-    .video-frame iframe {
+    .yt-wrap iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -332,257 +548,432 @@
       border: 0;
     }
 
-    .caption {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.45;
+    .yt-note {
+      margin: 10px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 6px;
     }
   </style>
 </head>
 <body>
   <canvas id="confetti-canvas"></canvas>
+  <div class="ambient-layer" id="ambient-layer"></div>
+
+  <header class="audio-bar">
+    <div class="audio-bar-inner">
+      <div class="audio-pill">
+        <span class="pulse-dot" id="audio-dot"></span>
+        <span id="audio-label">Sarkar Ka Birthday • Auto-Play Ready</span>
+      </div>
+      <button class="btn-gold btn-sm" id="top-play-btn">▶ Play / Boost</button>
+    </div>
+  </header>
 
   <main class="container">
-    <section class="card hero">
-      <div class="badge">✨ BIRTHDAY SPECIAL FOR HASAN ✨</div>
+    <section class="card card-gold hero">
+      <div class="crown-tag">👑 ROYAL BIRTHDAY EDITION • HASAN</div>
       <h1>Happy Birthday, Hasan!</h1>
-      <p class="subtitle">
-        Aaj ka din sirf tumhare naam dost! Dher saari khushiyan, achi sehat aur 10th board mein shandar kamyabi ki dil se dua.
+      <p class="hero-sub">
+        Aaj ka din sirf tumhare naam dost! Dher saari khushiyan, zabardast confidence aur Class 10th board mein <strong>80%+ marks</strong> ki dil se dua.
       </p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">80%+</div>
+          <div class="stat-lbl">10th Target</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Dost Ka Trust</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">VIP</div>
+          <div class="stat-lbl">Birthday Boy</div>
+        </div>
+      </div>
+
       <div class="btn-row">
-        <button class="btn-gold" id="celebrate-btn">🎉 Party & Confetti</button>
-        <button class="btn-ghost" id="song-btn">🎵 Play Song</button>
+        <button class="btn-gold" id="party-btn">🎉 Celebrate & Play</button>
+        <button class="btn-cyan" id="jump-song-btn">🎶 Birthday Song</button>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="section-title">🎯 Class 10th Goal: 80%+ Marks</h2>
-      <div class="goal-box">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 100 100">
+      <div class="sec-head">
+        <h2 class="sec-title">🎯 Class 10th Mission: 80%+</h2>
+        <span class="chip">Board Goal</span>
+      </div>
+
+      <div class="goal-layout">
+        <div class="ring-box">
+          <svg viewBox="0 0 110 110">
             <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde047" />
-                <stop offset="100%" stop-color="#f97316" />
+              <linearGradient id="royalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#38bdf8" />
               </linearGradient>
             </defs>
-            <circle class="ring-bg" cx="50" cy="50" r="36" />
-            <circle class="ring-fg" id="goal-ring" cx="50" cy="50" r="36" />
+            <circle class="ring-track" cx="55" cy="55" r="40" />
+            <circle class="ring-fill" id="progress-ring" cx="55" cy="55" r="40" />
           </svg>
-          <div class="ring-text" id="goal-percent">80%</div>
+          <div class="ring-label">
+            <span id="score-num">80%</span>
+            <span class="ring-sub">TARGET</span>
+          </div>
         </div>
-        <div class="goal-copy">
-          <p id="goal-note">
-            Poora bharosa hai Hasan — is baar 10th mein <strong>80% se zyada</strong> marks pakke!
+
+        <div class="goal-info">
+          <p id="goal-desc">
+            Poora yakeen hai Hasan — is baar 10th board mein <strong>80% se zyada</strong> marks laakar tum sabko chaukane wale ho!
           </p>
-          <button class="btn-gold" id="boost-btn" style="padding: 9px 14px; font-size: 0.85rem;">
-            🚀 Good Luck Boost (+2%)
-          </button>
+          <button class="btn-gold btn-sm" id="boost-goal-btn">🚀 Boost Luck (+2%)</button>
+        </div>
+      </div>
+
+      <div class="milestone-list">
+        <div class="milestone">
+          <strong>📘 Smart Revision</strong>
+          Har chapter ke short notes & PYQ practice
+        </div>
+        <div class="milestone">
+          <strong>🔥 Exam Calmness</strong>
+          Paper aate hi full focus aur time management
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="section-title">🎂 Birthday Cake</h2>
-      <div class="cake-stage" id="cake-stage">
-        <div class="candles">
+      <div class="sec-head">
+        <h2 class="sec-title">🎂 Royal Birthday Cake</h2>
+        <span class="chip">Interactive</span>
+      </div>
+
+      <div class="cake-area" id="cake-wrap">
+        <div class="candles-row">
+          <div class="candle"><div class="flame"></div></div>
           <div class="candle"><div class="flame"></div></div>
           <div class="candle"><div class="flame"></div></div>
           <div class="candle"><div class="flame"></div></div>
         </div>
-        <div class="cake-tier-top"></div>
-        <div class="cake-tier-bottom"></div>
-        <div class="cake-plate"></div>
-        <button class="btn-gold" id="blow-btn">🕯️ Blow Out Candles</button>
+        <div class="tier-1"></div>
+        <div class="tier-2"></div>
+        <div class="tier-3"></div>
+        <div class="platter"></div>
+        <button class="btn-gold" id="candle-btn">🕯️ Blow Out Candles</button>
+        <p class="cake-msg" id="cake-status">Candles jal rahi hain — wish maango aur blow out karo!</p>
       </div>
     </section>
 
-    <section class="card">
-      <h2 class="section-title">💌 Dost Ki Wishes</h2>
-      <div class="wish-box" id="wish-text">
-        Happy Birthday Hasan! Har din naye sapne poore hon aur har exam mein tumhara naam chamke.
+    <section class="card" id="song-section">
+      <div class="sec-head">
+        <h2 class="sec-title">🎶 Sarkar Ka Birthday Song</h2>
+        <span class="chip">Auto-Play Enabled</span>
       </div>
-      <div class="btn-row">
-        <button class="btn-ghost" id="next-wish-btn">Next Wish →</button>
-      </div>
-    </section>
 
-    <section class="card">
-      <h2 class="section-title">🎁 Surprise Gift Boxes</h2>
-      <div class="gifts-grid">
-        <button class="gift-btn" data-gift="0">
-          <span class="emoji">🏆</span>
-          <span>Gift 1</span>
-        </button>
-        <button class="gift-btn" data-gift="1">
-          <span class="emoji">📚</span>
-          <span>Gift 2</span>
-        </button>
-        <button class="gift-btn" data-gift="2">
-          <span class="emoji">🍕</span>
-          <span>Gift 3</span>
-        </button>
-      </div>
-      <div class="gift-reveal" id="gift-reveal"></div>
-    </section>
-
-    <section class="card">
-      <h2 class="section-title">🎶 Birthday Song</h2>
-      <div class="video-frame">
+      <div class="yt-wrap">
         <iframe
-          id="yt-player"
-          src="https://www.youtube.com/embed/_3odF1dDNQo?autoplay=1&mute=0&enablejsapi=1"
+          id="birthday-iframe"
+          src="https://www.youtube.com/embed/_3odF1dDNQo?autoplay=1&mute=0&enablejsapi=1&playsinline=1"
           title="Sarkar Ka Birthday - Sanjay Yaduvanshi"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
         ></iframe>
       </div>
-      <p class="caption" id="song-status">
-        Song: <strong>Sarkar Ka Birthday</strong> — Sanjay Yaduvanshi / Sanjay Sultanpuriya. Agar browser autoplay rokta hai to page par tap ya <strong>Play Song</strong> dabayein.
+
+      <p class="yt-note" id="yt-helper">
+        <strong>#Video | सरकार का बर्थडे | #Sanjay Yaduvanshi | Sarkar Ka Birthday - Sanjay Sultanpuriya | Rangdari</strong>. Page open hote hi auto-play chalane ki koshish ki gayi hai; agar phone ya browser sound rokta hai to screen par ek baar tap karein ya video ka Play button dabayein.
       </p>
     </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">💌 Dost Ki Dil Se Wishes</h2>
+        <span class="chip" id="wish-counter">1 / 4</span>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-quote" id="wish-display">
+          Happy Birthday Hasan! Aaj ka din tumhari muskaan, doston ki masti aur naye sapno ke naam.
+        </div>
+        <div class="wish-meta" id="wish-tag">— Tumhara Dost</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-ghost" id="prev-wish-btn">← Pichli Wish</button>
+        <button class="btn-gold" id="next-wish-btn">Agli Wish →</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">🎁 3 Surprise Gift Boxes</h2>
+        <span class="chip">Tap To Open</span>
+      </div>
+
+      <div class="gift-grid">
+        <button class="gift-tile" data-g="0">
+          <span class="gift-ico">🏆</span>
+          <strong>80%+ Pass</strong>
+        </button>
+        <button class="gift-tile" data-g="1">
+          <span class="gift-ico">⚡</span>
+          <strong>Top Energy</strong>
+        </button>
+        <button class="gift-tile" data-g="2">
+          <span class="gift-ico">🥳</span>
+          <strong>Party Treat</strong>
+        </button>
+      </div>
+
+      <div class="gift-box-out" id="gift-out"></div>
+    </section>
+
+    <div class="footer-note">
+      Made with ❤️ for Hasan • Wishing you 80%+ in Class 10th Board!
+    </div>
   </main>
 
   <script>
-    const ytPlayer = document.getElementById('yt-player');
-    const songStatus = document.getElementById('song-status');
-
-    function triggerYouTubePlay() {
-      if (!ytPlayer || !ytPlayer.contentWindow) return;
-      ytPlayer.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
-        '*'
-      );
-      ytPlayer.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-        '*'
-      );
-      songStatus.innerHTML =
-        'Song: <strong>Sarkar Ka Birthday</strong> — Sanjay Yaduvanshi / Sanjay Sultanpuriya (Play command sent).';
+    // Floating ambient orbs
+    const ambient = document.getElementById('ambient-layer');
+    const orbColors = ['#f6c945', '#38bdf8', '#fb7185', '#c084fc', '#34d399'];
+    for (let i = 0; i < 14; i++) {
+      const orb = document.createElement('div');
+      orb.className = 'orb';
+      const size = 12 + Math.random() * 22;
+      orb.style.width = size + 'px';
+      orb.style.height = (size * 1.15) + 'px';
+      orb.style.left = (Math.random() * 94) + '%';
+      orb.style.background = orbColors[i % orbColors.length];
+      orb.style.animationDuration = (9 + Math.random() * 10) + 's';
+      orb.style.animationDelay = (-Math.random() * 12) + 's';
+      ambient.appendChild(orb);
     }
 
-    // Attempt autoplay on load and on first user interaction
-    window.addEventListener('load', () => {
-      launchConfetti(60);
-      setTimeout(triggerYouTubePlay, 400);
-    });
+    // Celebratory chime via Web Audio API
+    let audioCtx = null;
+    function playBirthdayFanfare() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    document.addEventListener('pointerdown', triggerYouTubePlay, { once: true });
-    document.getElementById('song-btn').addEventListener('click', triggerYouTubePlay);
+        // Happy Birthday melody notes (Hz) & durations (sec)
+        const melody = [
+          [261.63, 0.22], [261.63, 0.22], [293.66, 0.45], [261.63, 0.45],
+          [349.23, 0.45], [329.63, 0.8],
+          [261.63, 0.22], [261.63, 0.22], [293.66, 0.45], [261.63, 0.45],
+          [392.00, 0.45], [349.23, 0.8]
+        ];
 
-    // Confetti engine
+        let t = audioCtx.currentTime + 0.04;
+        melody.forEach(([freq, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.09, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+          t += dur + 0.04;
+        });
+      } catch (err) {}
+    }
+
+    // YouTube IFrame play helper
+    const ytFrame = document.getElementById('birthday-iframe');
+    const audioLabel = document.getElementById('audio-label');
+
+    function startSongAndAudio() {
+      playBirthdayFanfare();
+      if (ytFrame && ytFrame.contentWindow) {
+        ytFrame.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: 'unMute', args: [] }),
+          '*'
+        );
+        ytFrame.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+          '*'
+        );
+      }
+      audioLabel.textContent = 'Sarkar Ka Birthday • Playing';
+    }
+
+    // Confetti canvas
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    let confetti = [];
 
-    function resizeCanvas() {
+    function fitCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', fitCanvas);
+    fitCanvas();
 
-    function launchConfetti(count = 95) {
-      const colors = ['#f5c84c', '#38bdf8', '#fb7185', '#a855f7', '#4ade80'];
-      for (let i = 0; i < count; i++) {
-        particles.push({
+    function burstConfetti(total = 110) {
+      const palette = ['#f6c945', '#38bdf8', '#fb7185', '#c084fc', '#34d399', '#ffffff'];
+      for (let i = 0; i < total; i++) {
+        confetti.push({
           x: Math.random() * canvas.width,
-          y: -15 - Math.random() * 80,
-          w: 6 + Math.random() * 6,
-          h: 10 + Math.random() * 8,
-          vx: (Math.random() - 0.5) * 3.5,
-          vy: 2.2 + Math.random() * 4,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.16,
-          color: colors[Math.floor(Math.random() * colors.length)]
+          y: -16 - Math.random() * 120,
+          w: 6 + Math.random() * 7,
+          h: 9 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: 2.2 + Math.random() * 4.2,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.18,
+          color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
     }
 
-    function renderConfetti() {
+    function tickConfetti() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.y < canvas.height + 25);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vr;
+      confetti = confetti.filter((c) => c.y < canvas.height + 30);
+      for (const c of confetti) {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.angle += c.spin;
         ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
         ctx.restore();
       }
-      requestAnimationFrame(renderConfetti);
+      requestAnimationFrame(tickConfetti);
     }
-    renderConfetti();
+    tickConfetti();
 
-    document.getElementById('celebrate-btn').addEventListener('click', () => {
-      launchConfetti(110);
-      triggerYouTubePlay();
+    // Auto-trigger on load & first interaction
+    window.addEventListener('load', () => {
+      burstConfetti(90);
+      setTimeout(startSongAndAudio, 350);
+    });
+
+    document.addEventListener('pointerdown', startSongAndAudio, { once: true });
+    document.getElementById('top-play-btn').addEventListener('click', () => {
+      burstConfetti(70);
+      startSongAndAudio();
+    });
+
+    document.getElementById('party-btn').addEventListener('click', () => {
+      burstConfetti(140);
+      startSongAndAudio();
+    });
+
+    document.getElementById('jump-song-btn').addEventListener('click', () => {
+      startSongAndAudio();
+      document.getElementById('song-section').scrollIntoView({ behavior: 'smooth' });
     });
 
     // 80%+ Goal boost
-    let targetPercent = 80;
-    const ring = document.getElementById('goal-ring');
-    const percentLabel = document.getElementById('goal-percent');
-    const goalNote = document.getElementById('goal-note');
-    const circumference = 226;
+    let pct = 80;
+    const ring = document.getElementById('progress-ring');
+    const scoreNum = document.getElementById('score-num');
+    const goalDesc = document.getElementById('goal-desc');
+    const totalLen = 251.2;
 
-    document.getElementById('boost-btn').addEventListener('click', () => {
-      targetPercent = Math.min(98, targetPercent + 2);
-      percentLabel.textContent = targetPercent + '%+';
-      const capped = Math.min(100, targetPercent);
-      ring.style.strokeDashoffset = circumference - (circumference * capped) / 100;
-      goalNote.innerHTML = `Boost activated! Hasan ke liye <strong>${targetPercent}%+</strong> ka full confidence aur aashirwad!`;
-      launchConfetti(45);
+    document.getElementById('boost-goal-btn').addEventListener('click', () => {
+      pct = Math.min(98, pct + 2);
+      scoreNum.textContent = pct + '%+';
+      ring.style.strokeDashoffset = totalLen - (totalLen * Math.min(100, pct)) / 100;
+      goalDesc.innerHTML = `Boost activated! Hasan ke liye Class 10th mein <strong>${pct}%+</strong> ka full confidence aur best wishes!`;
+      burstConfetti(50);
+      playBirthdayFanfare();
     });
 
     // Cake candles
-    let blown = false;
-    const cakeStage = document.getElementById('cake-stage');
-    const blowBtn = document.getElementById('blow-btn');
+    let candlesOut = false;
+    const cakeWrap = document.getElementById('cake-wrap');
+    const candleBtn = document.getElementById('candle-btn');
+    const cakeStatus = document.getElementById('cake-status');
 
-    blowBtn.addEventListener('click', () => {
-      blown = !blown;
-      cakeStage.classList.toggle('blown', blown);
-      if (blown) {
-        blowBtn.textContent = '🔥 Relight Candles';
-        launchConfetti(80);
+    candleBtn.addEventListener('click', () => {
+      candlesOut = !candlesOut;
+      cakeWrap.classList.toggle('is-blown', candlesOut);
+      if (candlesOut) {
+        candleBtn.textContent = '🔥 Candles Phir Jalayein';
+        cakeStatus.textContent = 'Wah Hasan! Wish lock ho gayi — ab 80%+ ka sapna zaroor poora hoga!';
+        burstConfetti(100);
+        startSongAndAudio();
       } else {
-        blowBtn.textContent = '🕯️ Blow Out Candles';
+        candleBtn.textContent = '🕯️ Blow Out Candles';
+        cakeStatus.textContent = 'Candles jal rahi hain — wish maango aur blow out karo!';
       }
     });
 
     // Wishes carousel
-    const wishes = [
-      'Happy Birthday Hasan! Har din naye sapne poore hon aur har exam mein tumhara naam chamke.',
-      '10th board mein 80% se upar laane ki poori energy aur focus tumhare saath rahe — all the best dost!',
-      'Dosti aisi hi bani rahe Hasan! Aaj khul kar celebrate karo aur kal se phir naye Josh ke saath aage badho.'
+    const wishItems = [
+      {
+        text: 'Happy Birthday Hasan! Aaj ka din tumhari muskaan, doston ki masti aur naye sapno ke naam.',
+        tag: '— Dost Ki Dil Se Dua'
+      },
+      {
+        text: '10th board exam mein 80% se upar score karne ka poora dum tum mein hai Hasan — bas aise hi mehnat jaari rakho!',
+        tag: '— 80%+ Board Challenge'
+      },
+      {
+        text: 'Har mushkil aasaan ho aur har result tumhare haq mein aaye. Happy Birthday mere yaar Hasan!',
+        tag: '— Best Wishes'
+      },
+      {
+        text: 'Aaj celebration aur kal se smart study — dono mein number one rahoge tum!',
+        tag: '— Birthday Special'
+      }
     ];
-    let wishIdx = 0;
-    const wishText = document.getElementById('wish-text');
+
+    let wIdx = 0;
+    const wishDisplay = document.getElementById('wish-display');
+    const wishTag = document.getElementById('wish-tag');
+    const wishCounter = document.getElementById('wish-counter');
+
+    function updateWish() {
+      wishDisplay.textContent = wishItems[wIdx].text;
+      wishTag.textContent = wishItems[wIdx].tag;
+      wishCounter.textContent = `${wIdx + 1} / ${wishItems.length}`;
+    }
 
     document.getElementById('next-wish-btn').addEventListener('click', () => {
-      wishIdx = (wishIdx + 1) % wishes.length;
-      wishText.textContent = wishes[wishIdx];
+      wIdx = (wIdx + 1) % wishItems.length;
+      updateWish();
     });
 
-    // Gifts
-    const gifts = [
-      '🏆 Trophy Unlocked: Class 10th mein 80%+ score karke ghar aur doston ko proud karne ka Golden Ticket!',
-      '📚 Focus Pass: Har chapter aasaan lage aur exam paper dekhte hi sab yaad aa jaaye!',
-      '🍕 Treat Coupon: Birthday ke baad jab milenge tab ek zabardast treat pakki!'
-    ];
-    const giftReveal = document.getElementById('gift-reveal');
+    document.getElementById('prev-wish-btn').addEventListener('click', () => {
+      wIdx = (wIdx - 1 + wishItems.length) % wishItems.length;
+      updateWish();
+    });
 
-    document.querySelectorAll('.gift-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-gift'));
-        giftReveal.style.display = 'block';
-        giftReveal.textContent = gifts[idx];
-        launchConfetti(40);
+    // Gift boxes
+    const giftMessages = [
+      '🏆 Gift 1 Unlocked: Class 10th mein 80%+ marks laane ka Golden Aashirwad — result dekh kar sab khush honge!',
+      '⚡ Gift 2 Unlocked: Har chapter jaldi samajh aane aur exam mein 100% focus ki full power!',
+      '🥳 Gift 3 Unlocked: Birthday party aur result ke baad ek shandar treat pakki!'
+    ];
+
+    const giftOut = document.getElementById('gift-out');
+    document.querySelectorAll('.gift-tile').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        const idx = Number(tile.getAttribute('data-g'));
+        tile.classList.add('opened');
+        giftOut.style.display = 'block';
+        giftOut.textContent = giftMessages[idx];
+        burstConfetti(55);
+        playBirthdayFanfare();
       });
     });
   </script>
